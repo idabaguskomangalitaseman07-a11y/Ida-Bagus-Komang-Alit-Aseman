@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media Pembelajaran Pemrograman Web — Ida Bagus Komang Alit Aseman</title>
+<style>
+:root{--bg:#F6FAFA;--surface:#FFFFFF;--text:#1B2B2F;--muted:#4D6368;--primary:#028090;--accent:#F2A541;--border:#D5E5E6;--code-bg:#0F2A30;--code-text:#D7F2EE;--hero:#0B3C49;--chip:#E3F1F1;--nav-bg:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1D21;--surface:#132A30;--text:#E6F2F2;--muted:#9DB8BC;--primary:#2FC4B2;--border:#24424A;--code-bg:#07151A;--chip:#1B3A41;--nav-bg:#0C1D21;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1D21;--surface:#132A30;--text:#E6F2F2;--muted:#9DB8BC;--primary:#2FC4B2;--border:#24424A;--code-bg:#07151A;--chip:#1B3A41;--nav-bg:#0C1D21;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth;height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Calibri,"Segoe UI",Arial,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav-bg);z-index:10}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;line-height:1.25;margin:0 0 .5em}
+.hero{background:var(--hero);color:#fff;padding:56px 20px 48px}
+.wrap{max-width:1000px;margin:0 auto}
+.hero h1{font-size:clamp(28px,5vw,44px);margin-bottom:.3em}
+.hero p{font-size:clamp(16px,2.4vw,20px);color:#BFE6E3;max-width:640px;margin:0 0 20px}
+.tags span{display:inline-block;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:99px;margin:0 8px 8px 0;font-size:14px}
+.hero .by{font-size:17px;color:#fff;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--nav-bg);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--text);background:var(--chip);padding:6px 14px;border-radius:99px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--primary);color:#fff;outline:none}
+main{padding:12px 20px 40px}
+section{margin-top:36px}
+section>h2{font-size:28px}
+.lead{color:var(--muted);max-width:720px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card h3{font-size:20px}
+.badge{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;font-weight:700;margin-bottom:10px;color:#fff;background:var(--primary)}
+.b2{background:#02C39A;color:#0B3C49}.b3{background:var(--accent);color:#0B3C49}
+.card ul{margin:.4em 0 0;padding-left:1.2em}
+pre{background:var(--code-bg);color:var(--code-text);padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.55 Consolas,"Courier New",monospace;margin:12px 0 0}
+code{font-family:Consolas,"Courier New",monospace}
+.k{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:.92em}
+.demo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer}
+.step{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 14px;border-radius:99px}
+.step[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.preview{border:1px dashed var(--border);border-radius:12px;background:#fff;color:#111;padding:0;overflow:hidden;min-height:210px}
+.preview.raw{font-family:"Times New Roman",serif;padding:12px}
+.preview.raw a{color:#0000EE}
+.preview.styled{font-family:Calibri,"Segoe UI",Arial,sans-serif;border-style:solid}
+.preview.styled header{background:#0B3C49;color:#fff;padding:14px 16px}
+.preview.styled h4{margin:0 0 4px;font-size:20px}
+.preview.styled nav{position:static;background:none;border:0}
+.preview.styled nav a{color:#02C39A;background:none;padding:0;margin-right:12px;font-size:15px}
+.preview.styled main{padding:14px 16px}
+.preview.styled button{background:#028090;color:#fff;border:0;padding:8px 14px;border-radius:8px}
+.preview.styled footer{padding:10px 16px;background:#EAF4F4;font-size:13px;color:#33474B}
+.preview h4{margin:0}
+.preview nav{display:block}
+.msg{min-height:1.6em;font-weight:700;color:#028090}
+.lab{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lab button{background:var(--primary);color:#fff;border:0;border-radius:8px;padding:10px 16px}
+.lab button:hover{filter:brightness(1.1)}
+.box{border-radius:12px;padding:16px;color:#0B3C49;background:#EAF4F4;transition:background .25s}
+.note{border-left:4px solid var(--accent);padding:10px 14px;background:var(--surface);border-radius:0 10px 10px 0;margin-top:16px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+.scroll{overflow-x:auto}
+footer.site{background:var(--hero);color:#BFE6E3;padding:24px 20px;font-size:14px}
+ol{padding-left:1.3em}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="tags"><span>SMK Kelas XI · Fase F</span><span>Konsentrasi RPL</span><span>Project Based Learning</span></div>
+<h1>Media Pembelajaran Pemrograman Web</h1>
+<p>Mengenal HTML, CSS, dan JavaScript untuk membuat website profil dan informasi sekolah.</p>
+<p class="by">Disusun oleh: <strong>Ida Bagus Komang Alit Aseman</strong></p>
+</div></header>
+<nav aria-label="Navigasi bagian"><div class="wrap">
+<a href="#pengenalan">Pengenalan</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#javascript">JavaScript</a><a href="#struktur">Struktur Proyek</a><a href="#demo">Demo</a><a href="#tujuan">Tujuan &amp; Cara Pakai</a>
+</div></nav>
+<main><div class="wrap">
+
+<section id="pengenalan">
+<h2>Tiga teknologi, satu website</h2>
+<p class="lead">Setiap halaman web dibangun dari tiga lapisan. Pahami peran masing-masing sebelum mulai praktik di editor kode.</p>
+<div class="grid">
+<div class="card"><div class="badge">HTML</div><h3>Struktur dan konten</h3><p>Seperti rangka bangunan: menentukan bagian halaman seperti judul, paragraf, gambar, tautan, dan menu.</p></div>
+<div class="card"><div class="badge b2">CSS</div><h3>Tampilan dan tata letak</h3><p>Seperti cat dan penataan ruang: mengatur warna, huruf, jarak, dan susunan agar halaman nyaman dibaca.</p></div>
+<div class="card"><div class="badge b3">JS</div><h3>Perilaku dan interaksi</h3><p>Seperti saklar dan mesin: membuat halaman merespons klik, menampilkan pesan, atau mengubah isi.</p></div>
+</div>
+</section>
+
+<section id="html">
+<h2>HTML: menyusun struktur</h2>
+<div class="grid">
+<div class="card"><h3>Yang perlu dikuasai</h3><ul><li>Struktur dasar dokumen</li><li>Heading, paragraf, tautan, gambar, daftar</li><li>Elemen semantik: <code class="k">header</code> <code class="k">nav</code> <code class="k">main</code> <code class="k">section</code> <code class="k">footer</code></li></ul></div>
+<div class="card"><h3>Untuk website sekolah</h3><ul><li><code class="k">header</code> berisi nama sekolah dan menu</li><li><code class="k">main</code> berisi profil, program keahlian, fasilitas</li><li><code class="k">footer</code> berisi kontak dan alamat</li></ul></div>
+</div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Profil Sekolah&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;SMK Contoh Nusantara&lt;/h1&gt;&lt;/header&gt;
+  &lt;main&gt;&lt;section&gt;&lt;h2&gt;Profil&lt;/h2&gt;&lt;p&gt;...&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;
+  &lt;footer&gt;Kontak sekolah&lt;/footer&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</section>
+
+<section id="css">
+<h2>CSS: mengatur tampilan</h2>
+<div class="grid">
+<div class="card"><h3>Yang perlu dikuasai</h3><ul><li>Selector, warna, dan latar belakang</li><li>Ukuran dan jenis huruf</li><li>Margin, padding, dan box model</li><li>Flexbox atau Grid sederhana</li><li>Media query untuk tampilan responsif</li></ul></div>
+<div class="card"><h3>Tips praktik</h3><ul><li>Pilih satu palet warna dan pakai konsisten</li><li>Beri jarak antarbagian agar mudah dibaca</li><li>Uji tampilan di layar kecil dan besar</li></ul></div>
+</div>
+<pre><code>header { background: #0B3C49; color: #fff; padding: 16px; }
+nav a  { color: #02C39A; margin-right: 12px; }
+
+@media (max-width: 600px) {
+  main { padding: 12px; }   /* tampilan layar kecil */
+}</code></pre>
+</section>
+
+<section id="javascript">
+<h2>JavaScript: menambah interaksi</h2>
+<div class="grid">
+<div class="card"><h3>Yang perlu dikuasai</h3><ul><li>Variabel dan fungsi sederhana</li><li>Event dan event listener</li><li>Manipulasi DOM: mengambil dan mengubah elemen</li></ul></div>
+<div class="card"><h3>Ide fitur sederhana</h3><ul><li>Tombol pesan sambutan</li><li>Tampil atau sembunyikan informasi</li><li>Menu navigasi untuk layar kecil</li></ul></div>
+</div>
+<pre><code>const tombol = document.getElementById("salam");
+
+tombol.addEventListener("click", function () {
+  document.getElementById("pesan").textContent = "Halo, selamat datang!";
+});</code></pre>
+</section>
+
+<section id="struktur">
+<h2>Struktur folder proyek</h2>
+<p class="lead">Simpan semua file dalam satu folder agar tautan antarfile berfungsi.</p>
+<div class="grid">
+<div class="card"><pre style="margin:0"><code>website-profil-sekolah/
+├── index.html
+├── style.css
+├── script.js
+└── assets/</code></pre></div>
+<div class="card scroll"><table><tr><th>File</th><th>Fungsi</th></tr>
+<tr><td><code>index.html</code></td><td>Struktur dan konten halaman</td></tr>
+<tr><td><code>style.css</code></td><td>Tampilan dan tata letak</td></tr>
+<tr><td><code>script.js</code></td><td>Interaksi sederhana</td></tr>
+<tr><td><code>assets/</code></td><td>Gambar dan aset lain yang diizinkan</td></tr></table></div>
+</div>
+</section>
+
+<section id="demo">
+<h2>Demo: lihat peran tiap lapisan</h2>
+<p class="lead">Tekan tombol langkah di bawah. Halaman mini yang sama akan berubah seiring HTML, CSS, dan JavaScript ditambahkan.</p>
+<div class="steps" role="group" aria-label="Langkah demo">
+<button class="step" data-s="1" aria-pressed="true">1 · HTML saja</button>
+<button class="step" data-s="2" aria-pressed="false">2 · + CSS</button>
+<button class="step" data-s="3" aria-pressed="false">3 · + JavaScript</button>
+</div>
+<div class="demo">
+<div>
+<div class="preview raw" id="pv">
+<header><h4>SMK Contoh Nusantara</h4><nav><a href="#demo" onclick="return false">Profil</a> <a href="#demo" onclick="return false">Program</a></nav></header>
+<main><p>Selamat datang di website sekolah kami.</p><button id="pv-btn" type="button">Sapa pengunjung</button><p class="msg" id="pv-msg" aria-live="polite"></p></main>
+<footer>© 2026 SMK Contoh Nusantara</footer>
+</div>
+<p id="pv-info" class="note"></p>
+</div>
+<div><strong>Kode yang dipakai pada langkah ini</strong><pre><code id="pv-code"></code></pre></div>
+</div>
+
+<h3 style="margin-top:32px">Latihan event listener</h3>
+<p class="lead">Setiap tombol di bawah memakai fungsi JavaScript yang dipanggil saat tombol diklik.</p>
+<div class="card">
+<div class="box" id="lab-box"><strong id="lab-count">Jumlah klik: 0</strong><p id="lab-info" hidden style="margin:.6em 0 0">Informasi ini muncul dan hilang dengan mengubah atribut <code>hidden</code> pada elemen.</p></div>
+<div class="lab">
+<button id="b-count" type="button">Tambah hitungan</button>
+<button id="b-color" type="button">Ganti warna kartu</button>
+<button id="b-info" type="button">Tampilkan/sembunyikan info</button>
+<button id="b-reset" type="button">Reset</button>
+</div>
+<pre><code>tombol.addEventListener("click", fungsi);
+// event: click   |   fungsi: apa yang dijalankan   |   DOM: elemen yang diubah</code></pre>
+</div>
+</section>
+
+<section id="tujuan">
+<h2>Tujuan pembelajaran dan cara pakai</h2>
+<div class="card scroll"><table><tr><th>Tujuan</th><th>Bagian media yang mendukung</th></tr>
+<tr><td>TP 1: Menjelaskan fungsi HTML, CSS, dan JavaScript</td><td>Pengenalan, HTML, CSS, JavaScript</td></tr>
+<tr><td>TP 2: Membangun halaman website dengan HTML dan CSS</td><td>Struktur folder proyek, kode contoh HTML dan CSS</td></tr>
+<tr><td>TP 3: Menambah interaksi, menguji, dan mendokumentasikan</td><td>Demo JavaScript dan latihan event listener</td></tr></table></div>
+<div class="card" style="margin-top:16px"><h3>Cara menggunakan</h3>
+<ol><li>Baca pengenalan dan penjelasan HTML, CSS, dan JavaScript.</li><li>Amati contoh struktur folder proyek.</li><li>Coba demo dan latihan tombol interaktif.</li><li>Gunakan contoh kode sebagai referensi saat praktik.</li><li>Terapkan di editor kode (misalnya Visual Studio Code) untuk membuat website profil sekolah.</li></ol></div>
+<p class="note">Media ini pendukung pembelajaran, bukan pengganti praktik. Hasil belajar tidak disimpan di halaman ini, dan pengembangan lanjutan seperti server-side dan framework dipelajari pada unit berikutnya.</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">Media Pembelajaran Pemrograman Web · SMK Kelas XI / Fase F · Konsentrasi RPL<br>Disusun untuk mata kuliah Telaah Kurikulum · Ida Bagus Komang Alit Aseman · Universitas Pendidikan Ganesha · 2026</div></footer>
+
+<script>
+(function () {
+  var CODE_HTML = '<header>\n  <h1>SMK Contoh Nusantara</h1>\n  <nav><a href="#">Profil</a> <a href="#">Program</a></nav>\n</header>\n<main>\n  <p>Selamat datang di website sekolah kami.</p>\n  <button id="salam">Sapa pengunjung</button>\n  <p id="pesan"></p>\n</main>\n<footer>© 2026 SMK Contoh Nusantara</footer>';
+  var CODE_CSS = '\n\n/* style.css */\nheader { background: #0B3C49; color: #fff; padding: 16px; }\nnav a  { color: #02C39A; margin-right: 12px; }\nbutton { background: #028090; color: #fff; border: 0;\n         padding: 8px 14px; border-radius: 8px; }';
+  var CODE_JS = '\n\n// script.js\ndocument.getElementById("salam")\n  .addEventListener("click", function () {\n    document.getElementById("pesan").textContent =\n      "Halo, selamat datang!";\n  });';
+  var INFO = {
+    1: 'Langkah 1: hanya HTML. Struktur dan isi sudah ada, tetapi tampilannya masih bawaan browser dan tombol belum melakukan apa pun.',
+    2: 'Langkah 2: CSS ditambahkan. Isinya sama, tetapi warna, jarak, dan bentuk tombol berubah. Tombol masih belum berfungsi.',
+    3: 'Langkah 3: JavaScript ditambahkan. Coba klik tombol “Sapa pengunjung”: pesan muncul karena ada event listener.'
+  };
+  var step = 1;
+  var pv = document.getElementById('pv'), msg = document.getElementById('pv-msg');
+  function render() {
+    pv.className = 'preview ' + (step >= 2 ? 'styled' : 'raw');
+    document.getElementById('pv-code').textContent = CODE_HTML + (step >= 2 ? CODE_CSS : '') + (step >= 3 ? CODE_JS : '');
+    document.getElementById('pv-info').textContent = INFO[step];
+    if (step < 3) msg.textContent = '';
+    document.querySelectorAll('.step').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.s === step)); });
+  }
+  document.querySelectorAll('.step').forEach(function (b) { b.addEventListener('click', function () { step = +b.dataset.s; render(); }); });
+  document.getElementById('pv-btn').addEventListener('click', function () { if (step === 3) msg.textContent = 'Halo, selamat datang!'; });
+  render();
+
+  var n = 0, ci = 0, colors = ['#EAF4F4', '#FFE9C7', '#D9F7EE', '#E4E8FF', '#FFE0DA'];
+  var box = document.getElementById('lab-box'), cnt = document.getElementById('lab-count'), info = document.getElementById('lab-info');
+  document.getElementById('b-count').addEventListener('click', function () { n++; cnt.textContent = 'Jumlah klik: ' + n; });
+  document.getElementById('b-color').addEventListener('click', function () { ci = (ci + 1) % colors.length; box.style.background = colors[ci]; });
+  document.getElementById('b-info').addEventListener('click', function () { info.hidden = !info.hidden; });
+  document.getElementById('b-reset').addEventListener('click', function () { n = 0; ci = 0; cnt.textContent = 'Jumlah klik: 0'; box.style.background = colors[0]; info.hidden = true; });
+})();
+</script>
+</body>
+</html>
